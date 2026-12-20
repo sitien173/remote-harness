@@ -78,13 +78,13 @@ and writes `<session>.status.json`; `offline` means that connection has ended.
 git clone <this repository> remote-harness
 cd remote-harness
 pnpm install
-pnpm link --global
+pnpm add -g link:.
 ```
 
 Node runs the TypeScript sources directly, so there is no build step. Node does not strip types from files under
-`node_modules`, so install from a clone with `pnpm link --global`, or run `node src/cli.ts`.
-
-The command names are the same as remote-coding-agent's. If that package is linked globally too, the one linked last wins.
+`node_modules`, so install from a clone with `pnpm add -g link:.` (pnpm 11 has no `pnpm link --global` without a folder),
+or run `node src/cli.ts`. The global commands run the clone's sources, so a `git pull` updates them;
+`pnpm remove -g remote-harness` uninstalls them.
 
 ## Usage
 
