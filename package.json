@@ -1,0 +1,29 @@
+{
+  "name": "remote-harness",
+  "version": "0.1.0",
+  "description": "Run a local Claude Code, Codex or Antigravity session whose file and shell tools work on a remote machine over SSH",
+  "type": "module",
+  "packageManager": "pnpm@11.2.2",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "claude-remote": "src/cli.ts",
+    "codex-remote": "src/codex-cli.ts",
+    "agy-remote": "src/agy-cli.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "test:mod": "claude plugin test mod",
+    "verify": "pnpm run check && pnpm run lint && pnpm run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3"
+  }
+}
