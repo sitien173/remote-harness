@@ -7,6 +7,8 @@ workflow moves them under the version it releases.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
 The first release. remote-harness is remote-coding-agent without its context sync: the remote project's instruction
 files, skills, hooks, MCP servers and plugins are not loaded.
 
@@ -25,4 +27,5 @@ files, skills, hooks, MCP servers and plugins are not loaded.
   prompt.
 - MIT license, a contributing guide, CI on Ubuntu and Windows, and release workflows driven by this changelog.
 
-[Unreleased]: https://github.com/sitien173/remote-harness/commits/main
+[Unreleased]: https://github.com/sitien173/remote-harness/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/sitien173/remote-harness/releases/tag/v0.1.1

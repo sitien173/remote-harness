@@ -1,6 +1,6 @@
 {
   "name": "remote-harness",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run a local Claude Code, Codex or Antigravity session whose file and shell tools work on a remote machine over SSH",
   "type": "module",
   "packageManager": "pnpm@11.2.2",
