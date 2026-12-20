@@ -148,9 +148,19 @@ pnpm run test:mod   # the status row mod, with claude plugin test
 ```
 
 Tests use `tests/fake-ssh.mjs`, which runs the "remote" command locally with bash, so no SSH server is needed. CI runs
-`verify` on Ubuntu and Windows with Node 22 and 24. Pushing a tag `vX.Y.Z` that matches `package.json` creates a GitHub
-release with source archives.
+`verify` on Ubuntu and Windows with Node 22 and 24 for every push to `main` and every pull request. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the layout and how to send a change, and [CHANGELOG.md](CHANGELOG.md) for what
+changed in each version.
+
+## Releasing
+
+Run **Actions → Prepare release** on `main` with `patch`, `minor`, `major` or an exact version. It runs CI, moves the
+Unreleased notes in `CHANGELOG.md` under the new version, commits and tags `vX.Y.Z`, and publishes a GitHub release
+with those notes and source archives. A pushed `v*.*.*` tag publishes the same way. Details are in
+[CONTRIBUTING.md](CONTRIBUTING.md#releasing).
+
+A release archive installs like a clone: extract it, then run `pnpm install` and `pnpm add -g link:.` in that folder.
 
 ## License
 
-Apache-2.0. See `LICENSE` and `NOTICE`. Derived from remote-coding-agent.
+MIT. See [LICENSE](LICENSE).
